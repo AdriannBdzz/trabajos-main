@@ -1,0 +1,401 @@
+/* Professional Premium CSS Design - Enhanced Version */
+
+:root {
+  /* Color Palette - Enhanced with richer, more professional tones */
+  --color-primary: #1e40af;
+  --color-primary-light: #3b82f6;
+  --color-primary-dark: #1e3a8a;
+  
+  /* Refined neutrals for better contrast and reading experience */
+  --color-background: #f9fafb;
+  --color-card: #ffffff;
+  --color-text-primary: #111827;
+  --color-text-secondary: #4b5563;
+  
+  /* Enhanced accents with better color harmony */
+  --color-accent: #0284c7;
+  --color-success: #059669;
+  --color-border: #e5e7eb;
+  
+  /* Improved shadows for depth and dimension */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+  --shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  
+  /* Refined spacing system */
+  --spacing-base: 1rem;
+  --border-radius: 0.625rem;
+  --max-width: 1280px;
+  
+  /* Smoother transitions */
+  --transition-fast: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Global Reset and Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  line-height: 1.7;
+  min-height: 100vh;
+  padding: var(--spacing-base);
+  overflow-x: hidden;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  font-feature-settings: "salt", "ss01", "ss02";
+}
+
+/* Enhanced Container */
+.contenedor {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: calc(var(--spacing-base) * 3) var(--spacing-base);
+  position: relative;
+}
+
+/* Refined Header Styles */
+.cabecera {
+  text-align: center;
+  margin-bottom: calc(var(--spacing-base) * 5);
+  position: relative;
+}
+
+.cabecera__titulo {
+  font-size: 3.5rem;
+  font-weight: 800;
+  margin-bottom: calc(var(--spacing-base) * 1.5);
+  color: var(--color-text-primary);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  background: linear-gradient(to right, var(--color-primary-dark), var(--color-primary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-fill-color: transparent;
+}
+
+.cabecera__subtitulo {
+  font-size: 1.25rem;
+  color: var(--color-text-secondary);
+  margin-bottom: calc(var(--spacing-base) * 2);
+  max-width: 36rem;
+  margin-left: auto;
+  margin-right: auto;
+  font-weight: 400;
+}
+
+.cabecera::after {
+  content: '';
+  display: block;
+  width: 6rem;
+  height: 4px;
+  background: linear-gradient(90deg, var(--color-primary-dark), var(--color-primary-light));
+  margin: calc(var(--spacing-base) * 2) auto 0;
+  border-radius: 2px;
+  opacity: 0.8;
+}
+
+/* Enhanced Card Grid */
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: calc(var(--spacing-base) * 2.5);
+  width: 100%;
+}
+
+/* Premium Card Styles */
+.tarjeta {
+  background-color: var(--color-card);
+  border-radius: var(--border-radius);
+  padding: calc(var(--spacing-base) * 2.5);
+  text-decoration: none;
+  color: var(--color-text-primary);
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid var(--color-border);
+  isolation: isolate;
+  backface-visibility: hidden;
+}
+
+.tarjeta:hover, .tarjeta:focus-within {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: var(--shadow-hover);
+  border-color: rgba(59, 130, 246, 0.15);
+}
+
+.tarjeta::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: linear-gradient(90deg, var(--color-primary-dark), var(--color-accent));
+  transition: transform var(--transition-slow);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.tarjeta:hover::before, .tarjeta:focus-within::before {
+  transform: scaleX(1);
+}
+
+/* Enhanced card number with glassmorphism effect */
+.tarjeta__numero {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.5rem;
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--color-primary);
+  opacity: 0.08;
+  transition: all var(--transition-normal);
+  z-index: 1;
+  line-height: 1;
+}
+
+.tarjeta:hover .tarjeta__numero {
+  opacity: 0.12;
+  transform: scale(1.2) translateY(-5px);
+}
+
+.tarjeta__titulo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: calc(var(--spacing-base) * 1.5);
+  color: var(--color-text-primary);
+  position: relative;
+  z-index: 2;
+  padding-right: 2rem;
+  transition: color var(--transition-normal);
+}
+
+.tarjeta:hover .tarjeta__titulo {
+  color: var(--color-primary);
+}
+
+.tarjeta__descripcion {
+  color: var(--color-text-secondary);
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-bottom: calc(var(--spacing-base) * 1.5);
+  flex-grow: 1;
+}
+
+/* Refined Badge/Tag Styles */
+.tarjeta__etiqueta {
+  display: inline-block;
+  background-color: rgba(37, 99, 235, 0.08);
+  color: var(--color-primary-dark);
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  margin-right: 0.5rem;
+  margin-bottom: 0.5rem;
+  transition: all var(--transition-fast);
+  border: 1px solid rgba(37, 99, 235, 0.12);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.tarjeta:hover .tarjeta__etiqueta {
+  background-color: rgba(37, 99, 235, 0.12);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 5px rgba(37, 99, 235, 0.15);
+}
+
+/* Hide decorative lines */
+.linea-decorativa {
+  display: none;
+}
+
+/* Enhanced background pattern */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23000000' fill-opacity='0.02' fill-rule='evenodd'/%3E%3C/svg%3E");
+  opacity: 0.6;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Enhanced accessibility */
+a:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.4);
+}
+
+/* Enhanced animations */
+.tarjeta__titulo::after {
+  content: '';
+  position: absolute;
+  bottom: -0.5rem;
+  left: 0;
+  width: 2.5rem;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition-normal);
+}
+
+.tarjeta:hover .tarjeta__titulo::after {
+  transform: scaleX(1);
+}
+
+/* Subtle card entry animation */
+@keyframes card-entry {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tarjeta {
+  animation: card-entry 0.6s ease forwards;
+  animation-delay: calc(var(--animation-order, 0) * 100ms);
+  opacity: 0;
+}
+
+/* Assign animation order to each card */
+.tarjeta:nth-child(1) { --animation-order: 1; }
+.tarjeta:nth-child(2) { --animation-order: 2; }
+.tarjeta:nth-child(3) { --animation-order: 3; }
+.tarjeta:nth-child(4) { --animation-order: 4; }
+.tarjeta:nth-child(5) { --animation-order: 5; }
+
+/* Enhanced media queries for better responsiveness */
+@media (max-width: 1024px) {
+  .tarjetas {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: calc(var(--spacing-base) * 2);
+  }
+  
+  .cabecera__titulo {
+    font-size: 2.75rem;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --spacing-base: 0.875rem;
+  }
+  
+  .cabecera__titulo {
+    font-size: 2.25rem;
+  }
+  
+  .cabecera__subtitulo {
+    font-size: 1.1rem;
+  }
+  
+  .tarjetas {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+  
+  .tarjeta {
+    padding: calc(var(--spacing-base) * 2);
+  }
+}
+
+@media (max-width: 480px) {
+  .cabecera__titulo {
+    font-size: 2rem;
+  }
+  
+  .tarjetas {
+    grid-template-columns: 1fr;
+  }
+  
+  .tarjeta__numero {
+    font-size: 2.5rem;
+    top: 1rem;
+    right: 1rem;
+  }
+}
+
+/* Enhanced print styles */
+@media print {
+  body {
+    background: white;
+  }
+  
+  .tarjeta {
+    break-inside: avoid;
+    box-shadow: none;
+    border: 1px solid #ddd;
+  }
+  
+  .tarjeta:hover .tarjeta__titulo::after {
+    transform: none;
+  }
+  
+  .tarjeta::before {
+    display: none;
+  }
+}
+
+/* Add a subtle scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Add a subtle glow effect on hover */
+.tarjeta::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at center, rgba(59, 130, 246, 0.1) 0%, rgba(59, 130, 246, 0) 70%);
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+  z-index: -1;
+  border-radius: var(--border-radius);
+}
+
+.tarjeta:hover::after {
+  opacity: 1;
+}
+
+/* Improved scrollbar for modern browsers */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
